@@ -8,6 +8,8 @@ import edu.metrostate.oodi.hotel.model.Bill;
 import edu.metrostate.oodi.hotel.model.BookingDesk;
 import edu.metrostate.oodi.hotel.model.GuestRegistry;
 import edu.metrostate.oodi.hotel.model.MaintenaceListener;
+import edu.metrostate.oodi.hotel.model.PlanRateAdvance;
+import edu.metrostate.oodi.hotel.model.PlanRateStandard;
 import edu.metrostate.oodi.hotel.model.Reservation;
 import edu.metrostate.oodi.hotel.model.ReservationBook;
 import edu.metrostate.oodi.hotel.model.Room;
@@ -45,13 +47,13 @@ public class HotelSetup {
 
         System.out.println("Step 2: reserve room 201 for Ana Okafor, Nov 12 to Nov 15");
         Reservation ana = bookingDesk.reserve(201, date(11, 12), date(11, 15), 2,
-                "Ana Okafor", "ana.okafor@example.com", "612-555-0142", date(11, 2));
+                "Ana Okafor", "ana.okafor@example.com", "612-555-0142", date(11, 2), new PlanRateStandard());
         printConfirmation(ana);
 
         System.out.println("Step 3: try to reserve room 201 for Marcus Lindqvist, Nov 14 to Nov 16");
         try {
             bookingDesk.reserve(201, date(11, 14), date(11, 16), 2,
-                    "Marcus Lindqvist", "marcus.l@example.com", "651-555-0187", date(11, 2));
+                    "Marcus Lindqvist", "marcus.l@example.com", "651-555-0187", date(11, 2), new PlanRateStandard());
             System.out.println("  Reserved (this should not happen)");
         } catch (IllegalStateException e) {
             System.out.println("  Rejected: " + e.getMessage());
@@ -59,7 +61,7 @@ public class HotelSetup {
 
         System.out.println("Step 4: reserve room 201 for Marcus Lindqvist, Nov 15 to Nov 17");
         Reservation marcus = bookingDesk.reserve(201, date(11, 15), date(11, 17), 2,
-                "Marcus Lindqvist", "marcus.l@example.com", "651-555-0187", date(11, 2));
+                "Marcus Lindqvist", "marcus.l@example.com", "651-555-0187", date(11, 2), new PlanRateStandard());
         printConfirmation(marcus);
 
         System.out.println("Step 5: find rooms, Nov 20 to Nov 21, 2 guests");

@@ -32,7 +32,7 @@ public class BookingDesk {
     }
 
     public Reservation reserve(int roomNumber, LocalDate checkIn, LocalDate checkOut, int numberOfGuests,
-                               String name, String email, String phone, LocalDate today) {
+                               String name, String email, String phone, LocalDate today, PlanRate plan) {
         Room room = rooms.find(roomNumber);
         Guest guest = guests.findOrRecord(name, email, phone);
         if (!book.isFree(room, checkIn, checkOut)) {
@@ -40,7 +40,7 @@ public class BookingDesk {
                     + checkIn + " to " + checkOut);
         }
         Reservation reservation = new Reservation(book.nextConfirmationNumber(), guest, room,
-                checkIn, checkOut, numberOfGuests, today);
+                checkIn, checkOut, numberOfGuests, today, plan);
         book.add(reservation);
         return reservation;
     }

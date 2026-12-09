@@ -18,7 +18,7 @@ public class Reservation {
     private Stay stay;
 
     public Reservation(int confirmationNumber, Guest guest, Room room, LocalDate checkIn,
-                       LocalDate checkOut, int numberOfGuests, LocalDate madeOn) {
+                       LocalDate checkOut, int numberOfGuests, LocalDate madeOn, PlanRate plan) {
         this.confirmationNumber = confirmationNumber;
         this.guest = guest;
         this.room = room;
@@ -27,7 +27,7 @@ public class Reservation {
         this.numberOfGuests = numberOfGuests;
         this.madeOn = madeOn;
         for (LocalDate night = checkIn; night.isBefore(checkOut); night = night.plusDays(1)) {
-            bookedRates.put(night, room.rateFor(night));
+            bookedRates.put(night, plan.calculateRate(room, night, checkIn, checkOut, madeOn));
         }
     }
 

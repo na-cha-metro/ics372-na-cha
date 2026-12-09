@@ -64,8 +64,24 @@ I just want to also comment that technically we can implement the same `Housekee
 
 ## Part 3: Rate Plans
 ### 3a: The Long Stay Commit
+```
+$ git show --stat
+commit de3314faaea5bd55fe4678a41579c68b537972a0 (HEAD -> main, origin/main, origin/HEAD)
+Author: Na Cha <na.cha@my.metrostate.edu>
+Date:   Wed Dec 9 00:43:35 2026 -0600
+
+    assignment-3: long stay rate plan
+
+ .../oodi/hotel/model/PlanRateLongStay.java         | 29 ++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+```
 
 ### 3b: Check-Out
+```
+- **Changed so check-out charges the plan's rates:** PlanRateLongStay.java
+- **Why:** Added/changed to adjust for long stay, based on the hotel rate plans. Clerk picks the plan, and if the plan can be used for rate calculations.
+```
 
 ## Part 4: The Front Desk Screen
 ### 4a: Who the Clerk Talks To

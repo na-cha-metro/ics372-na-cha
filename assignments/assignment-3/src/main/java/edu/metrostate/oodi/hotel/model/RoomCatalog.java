@@ -1,15 +1,15 @@
 package edu.metrostate.oodi.hotel.model;
 
-import edu.metrostate.oodi.hotel.view.MaintenanceBoard;
 import java.util.ArrayList;
 import java.util.List;
 
 public class RoomCatalog {
     private final List<Room> rooms = new ArrayList<>();
-    private final MaintenanceBoard maintenance;
+    private final List<MaintenaceListener> listeners = new ArrayList<MaintenaceListener>();
+    private Room room;
 
-    public RoomCatalog(MaintenanceBoard maintenance) {
-        this.maintenance = maintenance;
+    public RoomCatalog() {
+        
     }
 
     public void add(Room room) {
@@ -28,10 +28,22 @@ public class RoomCatalog {
     public void takeOutOfService(int roomNumber) {
         Room room = find(roomNumber);
         room.takeOutOfService();
-        maintenance.roomNeedsRepair(room);
+        //maintenance.roomNeedsRepair(room);
+        this.room = room;
+        notifyListeners();
     }
 
     public List<Room> getRooms() {
         return List.copyOf(rooms); //1b: return copy
+    }
+
+    public void addMaintenaceListener(MaintenaceListener listener) {
+        listeners.add(listener);
+    }
+
+    private void notifyListeners() {
+        for (MaintenaceListener m : listeners) {
+            m.onMaintenanceUpdated(this.room);
+        }
     }
 }

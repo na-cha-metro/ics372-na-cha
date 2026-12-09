@@ -26,10 +26,41 @@ Rooms for Nov 20 to Nov 22, 3 guests:
 
 ## Part 2: Who Needs to Know?
 ### 2a: The Calls Table
+| Called from | Class it calls | What for | Part of the job? |
+| - | - | - | - |
+| `StayDesk.checkIn` | `Reservation` | checks in the room and returns the room number | yes |
+| `StayDesk.checkOut` | `Reservation`, `Bill` | checks out the room and returns a bill | yes |
+| `RoomCatalog.takeOutOfService` | `Room` | mark room out for maintenance repair | yes |
 
 ### 2b: What the Room Board Costs in the Starter
+```
+Files that change: 6
+-src\main\java\edu\metrostate\oodi\hotel\model\OccupiedListener.java
+
+-src\main\java\edu\metrostate\oodi\hotel\model\RoomCatalog.java
+
+-src\main\java\edu\metrostate\oodi\hotel\model\StayDesk.java
+
+-src\main\java\edu\metrostate\oodi\hotel\model\HousekeepingListener.java
+
+-src\main\java\edu\metrostate\oodi\hotel\model\MaintenaceListener.java
+
+-src\main\java\edu\metrostate\oodi\hotel\view\RoomBoard.java
+
+Import lines in model that name a class from view, before and after: 2
+and 0
+```
 
 ### 2c: What Another Screen Costs in Yours
+```
+Files that change: 2
+-src\main\java\edu\metrostate\oodi\hotel\model\StayDesk.java
+
+-src\main\java\edu\metrostate\oodi\hotel\view\HousekeepingList.java
+
+Model files that change: 1
+```
+I just want to also comment that technically we can implement the same `HousekeepingListener`, but for the new screen instead.
 
 ## Part 3: Rate Plans
 ### 3a: The Long Stay Commit

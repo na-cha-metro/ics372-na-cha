@@ -45,8 +45,10 @@ public class BookingDesk {
         return reservation;
     }
 
-    public void cancel(int confirmationNumber) {
+    //public void cancel(int confirmationNumber) {
+    public Reservation cancel(int confirmationNumber) {
         Reservation reservation = book.find(confirmationNumber);
         reservation.cancel();
+        return reservation;
     }
 }

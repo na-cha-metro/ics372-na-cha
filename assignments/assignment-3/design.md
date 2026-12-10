@@ -85,9 +85,88 @@ Date:   Wed Dec 9 00:43:35 2026 -0600
 
 ## Part 4: The Front Desk Screen
 ### 4a: Who the Clerk Talks To
+| Job | Class that does it in the starter | Class the clerk calls in yours |
+| - | - | - |
+| find rooms | `BookingDesk` | `FrontDesk` |
+| reserve | `BookingDesk` | `FrontDesk` |
+| cancel | `BookingDesk` | `FrontDesk` |
+| see today's arrivals | `ArrivalsReport` | `FrontDesk` |
+| check in | `StayDesk` | `FrontDesk` |
+| check out | `StayDesk` | `FrontDesk` |
+| report a repair | `RoomCatalog` | `FrontDesk` |
 
 ### 4b: The MVC Diagram
+```mermaid
+
+classDiagram
+  class FrontDeskController {
+    +findRooms(checkIn : localDate, checkOut : LocalDate, numberOfGuests : int): List~Room~
+    +reserve(roomNumber : int, checkIn : LocalDate, checkOut : LocalDate, numberOfGuests : int, name : String, email : String, phone : String, today : LocalDate, plan : PlanRate): Reservation
+    +cancel(confirmationNumber : int): Reservation
+    +todaysArrivals(today : LocalDate): List~Reservation~
+    +checkIn(confirmationNumber : int, now : LocalDateTime): int
+    +checkOut(roomNumber : int, now : LocalDateTime): Bill
+    +reportRepair(roomNumber : int): Room
+  }
+
+  class FrontDesk {
+    -BookingDesk bookingDesk 
+    -ArrivalsReport arrivalsReport 
+    -StayDesk stayDesk 
+    -RoomCatalog roomCatalog
+
+    +findRooms(checkIn : localDate, checkOut : LocalDate, numberOfGuests : int): List~Room~
+    +reserve(roomNumber : int, checkIn : LocalDate, checkOut : LocalDate, numberOfGuests : int, name : String, email : String, phone : String, today : LocalDate, plan : PlanRate): Reservation
+    +cancel(confirmationNumber : int): Reservation
+    +todaysArrivals(today : LocalDate): List~Reservation~
+    +checkIn(confirmationNumber : int, now : LocalDateTime): int
+    +checkOut(roomNumber : int, now : LocalDateTime): Bill
+    +reportRepair(roomNumber : int): Room
+  }
+
+  class RoomBoard {
+    +onOccupancyUpdated(room : Room): void
+    +onHouseKeepingUpdated(room : Room): void
+    +onMaintenanceUpdated(room : Room): void
+  }
+
+  class OccupiedListener {
+    <<interface>>
+    +onOccupancyUpdated(room : Room): void
+  }
+
+  class HousekeepingListener {
+    <<interface>>
+    +onHouseKeepingUpdated(room : Room): void
+  }
+
+  class MaintenanceListener {
+    <<interface>>
+    +onMaintenanceUpdated(room : Room): void
+  }
+
+  FrontDeskController --> FrontDesk
+  OccupiedListener <|.. RoomBoard
+  HousekeepingListener <|.. RoomBoard
+  MaintenanceListener <|.. RoomBoard
+```
 
 ### 4c: Packages
+| Class | Package |
+| - | - |
+| `FrontDeskController` | controller |
+| `FrontDesk` | model |
+| `OccupiedListener` | model |
+| `HousekeepingListener` | model |
+| `MaintenanceListener` | model |
+| `RoomBoard` | model |
 
 ### 4d: A Check-In, Start to Finish
+1. `FrontDeskController.checkIn`
+2. `FrontDesk.checkIn`
+3. `StayDesk.checkIn`
+4. `Reservation.find`
+5. `Reservation.checkIn`
+6. `StayDesk.notfiyListenersOccupancy`
+7. `OccupiedListener.onOccupancyUpdated`
+8. `RoomBoard.onOccupancyUpdated`

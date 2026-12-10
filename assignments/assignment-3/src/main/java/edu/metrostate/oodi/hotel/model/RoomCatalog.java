@@ -25,12 +25,14 @@ public class RoomCatalog {
         throw new IllegalArgumentException("No room has number " + roomNumber);
     }
 
-    public void takeOutOfService(int roomNumber) {
+    //public void takeOutOfService(int roomNumber) {
+    public Room takeOutOfService(int roomNumber) {
         Room room = find(roomNumber);
         room.takeOutOfService();
         //maintenance.roomNeedsRepair(room);
         this.room = room;
         notifyListeners();
+        return room;
     }
 
     public List<Room> getRooms() {
